@@ -1,0 +1,19 @@
+# Ambientes Virtuais
+venv/
+env/
+.env
+
+# Python (arquivos compilados)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Banco de Dados (não envie seu banco local!)
+db.sqlite3
+
+# Arquivos de Sistema
+.DS_Store
+Thumbs.db
+
+# Pasta de mídias (uploads de usuários)
+media/

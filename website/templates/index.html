@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Moises | Acupuntura e Bem-Estar</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --verde-suave: #8da08e;
+            --verde-escuro: #5a6b5c;
+            --bege-claro: #f8f9f4;
+            --texto: #4a4a4a;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--texto);
+            background-color: var(--bege-claro);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--verde-escuro);
+        }
+
+        /* Banner Principal */
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=1600') no-repeat center center;
+            background-size: cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .section-padding { padding: 80px 0; }
+        
+        /* Estilo para as Imagens Horizontais (Técnica e Tratamentos) */
+        .img-fluid-custom {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        /* NOVO: Estilo para a Foto de Perfil (Retângulo em pé) */
+        .img-perfil {
+            width: 100%;
+            height: 600px; /* Altura maior para formato vertical */
+            object-fit: cover;
+            object-position: center top; /* Prioriza o rosto caso a foto seja muito longa */
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .img-fluid-custom:hover, .img-perfil:hover { transform: scale(1.02); }
+
+        .btn-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128c7e;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .card-custom {
+            border: none;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-banner text-center">
+        <div>
+            <h1 class="display-2 fw-bold">Dr. Moises Silva</h1>
+            <p class="lead fs-3 italic">Equilíbrio para o corpo e para a mente</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section class="section-padding">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4">
+                    <div class="card-custom">
+                        <h2 class="mb-4">O que é a Acupuntura?</h2>
+                        <p>A acupuntura é uma técnica milenar da Medicina Tradicional Chinesa que consiste na aplicação de agulhas em pontos específicos do corpo para promover o equilíbrio energético e a cura natural.</p>
+                        <p>Mais do que tratar sintomas, ela busca a harmonia entre o físico e o emocional, proporcionando uma sensação profunda de vitalidade.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <img src="{% static 'website/img/acupuntura_tecnica.jpg' %}" alt="Técnica de Acupuntura" class="img-fluid-custom">
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding bg-white rounded-5 shadow-sm">
+            <div class="row align-items-center flex-md-row-reverse">
+                <div class="col-md-6 mb-4 px-5">
+                    <h2 class="mb-4 text-center text-md-start">Indicações Terapêuticas</h2>
+                    <p>Através da estimulação nervosa e energética, a acupuntura é altamente eficaz no tratamento de:</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i> Dores crônicas e musculares, hernia de disco, nervo sciatico</li>
+                        <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i> Ansiedade, estresse, insônia, fibromialgia, burisite, tendinite</li>
+                        <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i> Enxaquecas, gastrite, desgaste nas articulações</li>
+                        <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i> instestino preguiçoso, dores em geral</li>
+                    </ul>
+                </div>
+                <div class="col-md-6 px-4">
+                    <img src="{% static 'website/img/tratamentos.jpg' %}" alt="Tratamentos com Acupuntura" class="img-fluid-custom">
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4">
+                    <div class="card-custom">
+                        <h2 class="mb-4">Dr. Moises Silva</h2>
+                        <p>Com uma formação multidisciplinar que une a <strong>Psicologia</strong> e a <strong>Acupuntura</strong>, o Dr. Moises oferece uma abordagem holística única.</p>
+                        <p>Seu foco é entender o ser humano em sua totalidade, utilizando técnicas ancestrais integradas à compreensão moderna da mente humana para resultados duradouros.</p>
+                        <p>
+                            Psicólogo graduado pela Faculdade de Psicologia Guilherme Guimbala de Joinville SC, Pós graduado em Acupuntura pela Delta Educação Continuada em Curitiba-PR. Especialista no tratamento dos sintomas do estresse como depressão, ansiedade e dores crônicas.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="{% static 'website/img/dr_moises2.jpg' %}" alt="Dr. Moises Silva" class="img-perfil">
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="py-5 bg-dark text-white text-center">
+        <p>© 2026 Dr. Moises Silva - Acupuntura Integrativa. Al. Dr Muricy, 542 - Curitiba - PR</p>
+    </footer>
+
+    <a href="https://wa.me/5541998642705" class="btn-whatsapp" target="_blank">
+        <i class="bi bi-whatsapp fs-4"></i>
+        <span>Fale com o Dr.</span>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
